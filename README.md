@@ -254,6 +254,52 @@ PDF, Media & Security Utility Studio is a certified **Progressive Web App (PWA)*
 
 ---
 
+## 🤝 Contributing
+
+Contributions are welcome! Whether you are fixing a bug, improving mobile responsiveness, optimizing an existing engine, or building a brand-new client-side utility, follow the steps below to get started.
+
+### 1. Fork & Set Up Locally
+
+```bash
+# Fork the repository on GitHub, then clone your fork
+git clone https://github.com/<your-username>/pdf-browser.git
+cd pdf-browser
+
+# Install dependencies and start the dev server
+npm install
+npm run dev
+```
+
+### 2. Adding a New Client-Side Utility
+
+Every tool in the studio follows a modular, four-step integration pattern:
+
+1. **Register the tool ID:** Add a unique union member to `ToolType` in [`src/types/index.ts`](src/types/index.ts).
+2. **Build the component:** Create a self-contained component under `src/components/tools/<ToolName>/<ToolName>.tsx` and reuse the shared UI primitives in [`src/components/ui/`](src/components/ui) (`Dropzone`, `Button`, `ProgressBar`, `Slider`, `Spinner`).
+3. **Add it to the switcher:** Add its label, description, category (`pdf`, `image`, `dev`, `smart`, or `media`), and `lucide-react` icon to `toolsList` in [`src/components/layout/ToolSwitcher.tsx`](src/components/layout/ToolSwitcher.tsx).
+4. **Mount it in the workspace:** Import and conditionally render the component inside [`src/App.tsx`](src/App.tsx).
+
+### 3. Contribution & Privacy Rules
+
+- **Strict Zero-Server Guarantee:** Never introduce backend endpoints, external file uploads, analytics scripts, or telemetry. All processing must run 100% locally in the browser.
+- **Responsive & Theme-Ready:** Ensure new UI works seamlessly in both light and dark modes and on mobile viewports without horizontal overflow.
+- **Run Quality Checks:** Before opening a Pull Request, make sure TypeScript compilation and linting pass with zero errors:
+
+```bash
+npm run lint
+npm run build
+```
+
+### 4. Submitting a Pull Request
+
+1. Create a feature branch: `git checkout -b feature/your-feature-name`
+2. Commit your changes with a clear, descriptive message.
+3. Push to your fork and open a **Pull Request** targeting the `main` branch.
+
+For more details, see [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
+
+---
+
 ## 📄 License
 
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
